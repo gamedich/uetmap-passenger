@@ -1,8 +1,8 @@
 # УЭТ Карты — Android Passenger App 🚋📱
 
-> Официальное мобильное приложение для пассажиров городского электротранспорта города Ульяновска.
+> Мобильное приложение для пассажиров электротранспорта Ульяновска. APK 1.0.3-beta соответствует versionCode 3 в app/build.gradle.
 
-[![Android Release](https://img.shields.io/badge/release-v1.0.2--beta-blue.svg)](https://github.com/gamedich/uetmap-passenger/releases/tag/v1.0.2-beta)
+[![Android Release](https://img.shields.io/badge/release-v1.0.3--beta-blue.svg)](https://github.com/gamedich/uetmap-passenger/releases/tag/v1.0.3-beta)
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green.svg)](https://github.com/gamedich/uetmap-passenger)
 [![Web Version](https://img.shields.io/badge/web-uet--map.ru-orange.svg)](https://uet-map.ru/)
 
@@ -12,7 +12,7 @@
 
 **UETMap Passenger App** — нативное Android-приложение для удобного и быстрого доступа к интерактивной карте трамваев и троллейбусов Ульяновска непосредственно с экрана смартфона. Позволяет оперативно проверять местоположение транспорта, отслеживать схемы объездов и находить ближайшие остановочные пункты без необходимости открывать браузер.
 
-* **Скачать APK:** [GitHub Release v1.0.2-beta](https://github.com/gamedich/uetmap-passenger/releases/tag/v1.0.2-beta)
+* **Скачать APK:** [GitHub Release v1.0.3-beta](https://github.com/gamedich/uetmap-passenger/releases/tag/v1.0.3-beta)
 * **Веб-версия карты:** [https://uet-map.ru/](https://uet-map.ru/)
 * **Канал новостей и обновлений:** [t.me/uet_maps](https://t.me/uet_maps)
 
@@ -48,8 +48,8 @@
 ## 📦 Installation
 
 Готовый установочный пакет APK доступен в разделе релизов репозитория:
-1. Перейдите на страницу релиза: [v1.0.2-beta Release](https://github.com/gamedich/uetmap-passenger/releases/tag/v1.0.2-beta).
-2. Загрузите файл `uetmap-passenger-1.0.2-beta.apk` (или актуальный `uetmap-passenger-<version>.apk`).
+1. Перейдите на страницу релиза: [v1.0.3-beta Release](https://github.com/gamedich/uetmap-passenger/releases/tag/v1.0.3-beta).
+2. Загрузите файл `uetmap-passenger-1.0.3-beta.apk` (или актуальный `uetmap-passenger-<version>.apk`).
 3. Установите на устройство Android (при необходимости разрешите установку из доверенных источников).
 
 ---
