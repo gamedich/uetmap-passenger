@@ -15,6 +15,7 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -84,10 +85,25 @@ public class MainActivity extends Activity {
 
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame()) {
-                    view.loadUrl(OFFLINE_FALLBACK);
-                    Toast.makeText(MainActivity.this, "Офлайн-режим: запущено из памяти устройства", Toast.LENGTH_SHORT).show();
+                if (request.isForMainFrame() && !OFFLINE_FALLBACK.equals(request.getUrl().toString())) {
+                    showBundledMap(view);
                 }
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse error) {
+                if (!request.isForMainFrame()) return;
+                int code = error.getStatusCode();
+                if (code < 500 || code >= 600) return;
+
+                String failedUrl = request.getUrl().toString();
+                boolean mapPage = START_URL.equals(failedUrl) || failedUrl.startsWith(START_URL + "?");
+                if (mapPage) showBundledMap(view);
+            }
+
+            private void showBundledMap(WebView view) {
+                view.loadUrl(OFFLINE_FALLBACK);
+                Toast.makeText(MainActivity.this, "Офлайн-режим: запущено из памяти устройства", Toast.LENGTH_SHORT).show();
             }
         });
     }
