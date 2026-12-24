@@ -6,7 +6,6 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.http.SslError;
@@ -14,12 +13,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.GeolocationPermissions;
-import android.webkit.HttpAuthHandler;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -31,8 +28,7 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private ProgressBar spinner;
-    private static final String START_URL = "https://uet-map.ru/";
-    private static final String OFFLINE_FALLBACK = "file:///android_asset/public_beta.html";
+    private View offlinePanel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,6 +37,8 @@ public class MainActivity extends Activity {
 
         webView = findViewById(R.id.webview);
         spinner = findViewById(R.id.loading_spinner);
+        offlinePanel = findViewById(R.id.offline_panel);
+        findViewById(R.id.retry_map).setOnClickListener(v -> loadApp());
 
         setupWebView();
         findViewById(R.id.movement_alert_settings).setOnClickListener(v -> showMovementSettings());
@@ -136,8 +134,8 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setGeolocationEnabled(true);
-        s.setAllowFileAccess(true);
-        s.setAllowContentAccess(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
 
@@ -149,7 +147,7 @@ public class MainActivity extends Activity {
 
             @Override
             public void onProgressChanged(WebView view, int newProgress) {
-                if (newProgress < 100) {
+                if (newProgress < 100 && offlinePanel.getVisibility() != View.VISIBLE) {
                     spinner.setVisibility(View.VISIBLE);
                 } else {
                     spinner.setVisibility(View.GONE);
@@ -166,25 +164,13 @@ public class MainActivity extends Activity {
 
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame() && !OFFLINE_FALLBACK.equals(request.getUrl().toString())) {
-                    showBundledMap(view);
-                }
+                if (request.isForMainFrame()) showOfflinePanel();
             }
 
             @Override
             public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse error) {
-                if (!request.isForMainFrame()) return;
-                int code = error.getStatusCode();
-                if (code < 500 || code >= 600) return;
-
-                String failedUrl = request.getUrl().toString();
-                boolean mapPage = START_URL.equals(failedUrl) || failedUrl.startsWith(START_URL + "?");
-                if (mapPage) showBundledMap(view);
-            }
-
-            private void showBundledMap(WebView view) {
-                view.loadUrl(OFFLINE_FALLBACK);
-                Toast.makeText(MainActivity.this, "Офлайн-режим: запущено из памяти устройства", Toast.LENGTH_SHORT).show();
+                if (MapFallbackPolicy.onHttpError(request.isForMainFrame(), error.getStatusCode(),
+                        request.getUrl().toString())) showOfflinePanel();
             }
         });
     }
@@ -196,16 +182,28 @@ public class MainActivity extends Activity {
     }
 
     private void loadApp() {
-        if (isOnline()) {
-            webView.loadUrl(START_URL);
-        } else {
-            webView.loadUrl(OFFLINE_FALLBACK);
+        if (!isOnline()) {
+            showOfflinePanel();
+            return;
         }
+        offlinePanel.setVisibility(View.GONE);
+        webView.setVisibility(View.VISIBLE);
+        spinner.setVisibility(View.VISIBLE);
+        webView.loadUrl(MapFallbackPolicy.START_URL);
+    }
+
+    private void showOfflinePanel() {
+        if (offlinePanel.getVisibility() == View.VISIBLE) return;
+        offlinePanel.setVisibility(View.VISIBLE);
+        spinner.setVisibility(View.GONE);
+        webView.setVisibility(View.GONE);
+        webView.stopLoading();
+        offlinePanel.announceForAccessibility(getString(R.string.offline_map_title));
     }
 
     @Override
     public void onBackPressed() {
-        if (webView.canGoBack()) {
+        if (offlinePanel.getVisibility() != View.VISIBLE && webView.canGoBack()) {
             webView.goBack();
         } else {
             super.onBackPressed();

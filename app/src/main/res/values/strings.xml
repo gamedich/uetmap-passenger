@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Трамвай Пассажир (Beta)</string>
+    <string name="offline_map_title">Карта сейчас недоступна</string>
+    <string name="offline_map_details">Нет сети или сервер не отвечает. В этой версии маршруты, остановки, расписание и подложка карты не хранятся на устройстве.</string>
+    <string name="offline_map_retry">Попробовать снова</string>
 </resources>

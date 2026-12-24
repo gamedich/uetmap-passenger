@@ -4,13 +4,13 @@
 
 ## Скачать приложение
 
-[Скачать подписанный APK 1.0.5-beta](https://github.com/gamedich/uetmap-passenger/releases/download/v1.0.5-beta/uetmap-passenger-1.0.5-beta.apk) · [Все выпуски](https://github.com/gamedich/uetmap-passenger/releases)
+[Скачать подписанный APK 1.0.6-beta](https://github.com/gamedich/uetmap-passenger/releases/download/v1.0.6-beta/uetmap-passenger-1.0.6-beta.apk) · [Все выпуски](https://github.com/gamedich/uetmap-passenger/releases)
 
 Минимальная версия системы — Android 7.0 (API 24). Для обновлений через [Obtainium](https://github.com/ImranR98/Obtainium) добавьте `https://github.com/gamedich/uetmap-passenger` и включите предварительные релизы (**Include Prereleases**).
 
 ## Что работает без интернета
 
-Если для карты нет подключения или её главная страница возвращает серверную ошибку, приложение открывает встроенный запасной экран. Это не полная копия онлайн-карты: положение транспорта в реальном времени, свежие перекрытия и другие обновления доступны только с сетью.
+Если сеть недоступна или главная страница возвращает серверную ошибку, приложение показывает экран с кнопкой **Попробовать снова**. Маршруты, остановки, расписание и подложка в этой версии не сохранены на устройстве, поэтому для карты нужна сеть.
 
 ## Уведомления о перекрытиях
 
@@ -19,6 +19,8 @@
 Android проверяет публичный список перекрытий в фоне примерно раз в 15 минут или реже. Это не мгновенные push-уведомления. После принудительной остановки приложения его нужно открыть снова. Отключить проверку можно той же кнопкой.
 
 ## Сборка из исходников
+
+[Репозиторий Android](https://git.darkdev.su/gamedich/uetmap-passenger) содержит Java-оболочку и [встроенные ассеты](app/src/main/assets/). [Веб-клиент карты](https://git.darkdev.su/gamedich/uetmap-web-client) ведётся отдельно.
 
 Нужны JDK 17, Gradle 8.5 и Android SDK Platform 33. Gradle Wrapper в репозитории нет.
 
